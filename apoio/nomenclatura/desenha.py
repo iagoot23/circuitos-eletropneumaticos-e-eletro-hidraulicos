@@ -1,4 +1,6 @@
-"""Desenhos do guia de nomenclatura (SVG -> PNG via ImageMagick).
+"""Desenhos do guia de nomenclatura (SVG -> PNG via ImageMagick). As figuras de circuito usam o padrão da UC
+(apoio/simbolos/padrao.py); valvula_52, fonte, solenoide, contato e estrangulamento_retencao daqui ficaram só como
+primitivas antigas e não devem ser usados em material novo.
 
 Uso: python3 apoio/nomenclatura/desenha.py
 Gera os PNG em apoio/nomenclatura/img/.
@@ -154,6 +156,14 @@ def estrangulamento_retencao(x, y, cor_rot):
     return s + cor_rot
 
 
+def _padrao():
+    """Símbolos do padrão da UC (apoio/simbolos/padrao.py): painel Festo e TP601."""
+    import sys
+    sys.path.insert(0, str(AQUI.parent / "simbolos"))
+    import padrao
+    return padrao
+
+
 # ------------------------------------------------------------ figura 1: anatomia dos códigos
 def fig_anatomia():
     b = txt(40, 40, "ISO 1219-2:2012 (atual)", 22, "start", True)
@@ -192,6 +202,9 @@ def fig_anatomia():
 
 # ---------------------------------------------- figura 2/3: circuito pneumático de um cilindro
 def fig_pneumatico(nome, atual):
+    """Exemplo 1/2: cilindro de dupla ação, eletroválvula 5/2 de simples solenoide do painel, fins de curso e
+    alimentação (fonte + unidade de conservação), no padrão da UC."""
+    p = _padrao()
     b = ""
     cs, pt, pd, yp, ponta, ponta_av = cilindro_da(200, 90)
     b += cs
@@ -202,22 +215,15 @@ def fig_pneumatico(nome, atual):
     else:
         b += codigo(200, 75, "1A1", False, "start")
         b += marca(ponta, yh, "1S1") + marca(ponta_av, yh, "1S2")
-    vg, v, B = valvula_52(200, 270)
+    L, T, s = 230, 270, 110
+    vg, v, B = p.valvula_52(L, T, s, rot=("MB1" if atual else "1Y1", ""))
     b += vg
-    # tubulações
-    b += pl([(v["4"], 252), (v["4"], 225), (pt, 225), (pt, yp)])
-    b += pl([(v["2"], 252), (v["2"], 225), (pd, 225), (pd, yp)])
+    b += pl([(v["4"], T - 18), (v["4"], 225), (pt, 225), (pt, yp)])
+    b += pl([(v["2"], T - 18), (v["2"], 240), (pd, 240), (pd, yp)])
     b += escape(v["5"], B) + escape(v["3"], B)
-    b += ln(v["1"], B, v["1"], B + 52) + fonte(v["1"], B + 72)
-    if atual:
-        b += codigo(200, 258, "1.2", True, "start")
-        b += txt(150, 337, "MB1", 19, "end", True)
-        b += codigo(v["1"] - 32, B + 80, "0.1", True, "end")
-    else:
-        b += codigo(200, 258, "1V1", False, "start")
-        b += txt(150, 337, "1Y1", 19, "end", True)
-        b += codigo(v["1"] - 32, B + 80, "0Z1", False, "end")
-    svg(b, 820, 520, nome)
+    b += p.alimentacao(v["1"], B, cods=("0.1", "0.2") if atual else ("0Z1", "0Z2"), caixa=atual)
+    b += codigo(L + 7, T - 12, "1.2", True, "start") if atual else codigo(L + 2, T - 12, "1V1", False, "start")
+    svg(f'<g transform="translate(70,0)">{b}</g>', 900, 690, nome)
 
 
 # ------------------------------------------------------------ diagrama elétrico (linhas verticais)
@@ -255,71 +261,66 @@ def bobina(x, ya, cod, solen=False):
 
 
 def fig_eletrico(nome, atual):
+    """Exemplo 1/2: diagrama elétrico no padrão da UC (bornes dos relés e dos fins de curso como no painel Festo)."""
+    p = _padrao()
     S1, B1, B2, K1, Y1 = (("SF1", "BG1", "BG2", "KF1", "MB1") if atual
                           else ("S1", "1S1", "1S2", "K1", "1Y1"))
     top, bot = 70, 560
     x1, x2, x3 = 200, 360, 540
-    b = ln(110, top, 620, top) + ln(110, bot, 620, bot)
-    b += txt(100, top + 7, "+24 V", 18, "end", True) + txt(100, bot + 7, "0 V", 18, "end", True)
-    for i, x in enumerate((x1, x2, x3), 1):
-        b += txt(x, top - 22, str(i), 18, cor=CINZA)
+    b = p.trilhos(top, bot, 620, (x1, x2, x3))
     b += dot(x1, top) + dot(x2, top) + dot(x3, top) + dot(x1, bot) + dot(x3, bot)
     # linha 1: S1 (NA) · 1S1 (NA) · nó · 1S2 (NF) · K1
-    e, a, z = contato(x1, 110, "na", S1, "13", "14", "botao"); b += e + ln(x1, top, x1, a)
-    e, a2, z2 = contato(x1, 200, "na", B1, "13", "14", "rolete"); b += e + ln(x1, z, x1, a2)
+    e, a, z = p.contato(x1, 110, "na", S1, "13", "14", "botao"); b += e + ln(x1, top, x1, a)
+    e, a2, z2 = p.contato(x1, 200, "na", B1, "1", "4", "rolete"); b += e + ln(x1, z, x1, a2)
     yn = 290
     b += ln(x1, z2, x1, yn) + dot(x1, yn)
-    e, a3, z3 = contato(x1, 320, "nf", B2, "11", "12", "rolete"); b += e + ln(x1, yn, x1, a3)
-    e, a4, z4 = bobina(x1, 430, K1); b += e + ln(x1, z3, x1, a4) + ln(x1, z4, x1, bot)
-    # linha 2: K1 13-14 em paralelo com S1 + 1S1
-    e, a, z = contato(x2, 150, "na", K1, "13", "14"); b += e + ln(x2, top, x2, a)
+    e, a3, z3 = p.contato(x1, 320, "nf", B2, "1", "2", "rolete"); b += e + ln(x1, yn, x1, a3)
+    e, a4, z4 = p.bobina(x1, 430, K1); b += e + ln(x1, z3, x1, a4) + ln(x1, z4, x1, bot)
+    # linha 2: K1 11-14 em paralelo com S1 + 1S1
+    e, a, z = p.contato(x2, 150, "na", K1, "11", "14"); b += e + ln(x2, top, x2, a)
     b += pl([(x2, z), (x2, yn), (x1, yn)])
-    # linha 3: K1 23-24 · solenoide
-    e, a, z = contato(x3, 150, "na", K1, "23", "24"); b += e + ln(x3, top, x3, a)
-    e, a5, z5 = bobina(x3, 430, Y1, solen=True); b += e + ln(x3, z, x3, a5) + ln(x3, z5, x3, bot)
-    # referência cruzada dos contatos de K1 (sob a bobina, na linha 1)
-    b += txt(x1, bot + 34, f"{K1}: 13-14 → linha 2", 15, cor=CINZA)
-    b += txt(x1, bot + 54, f"{K1}: 23-24 → linha 3", 15, cor=CINZA)
+    # linha 3: K1 21-24 · solenoide
+    e, a, z = p.contato(x3, 150, "na", K1, "21", "24"); b += e + ln(x3, top, x3, a)
+    e, a5, z5 = p.bobina(x3, 430, Y1, solen=True); b += e + ln(x3, z, x3, a5) + ln(x3, z5, x3, bot)
+    b += txt(x1, bot + 34, f"{K1}: 11-14 → linha 2", 15, cor=CINZA)
+    b += txt(x1, bot + 54, f"{K1}: 21-24 → linha 3", 15, cor=CINZA)
     svg(b, 700, 640, nome)
 
 
 # ------------------------------------------------- figura 6: dois cilindros (sistema com letras)
 def bloco(xc, n, regul=False):
-    """Um cilindro com válvula 5/2 de duplo solenoide. xc = x do cilindro. n = número do circuito."""
+    """Um cilindro com eletroválvula 5/2 de duplo solenoide (tipo memória) do painel. xc = x do cilindro."""
+    p = _padrao()
     b = ""
     cs, pt, pd, yp, ponta, ponta_av = cilindro_da(xc, 90, W=240, curso=110)
     b += cs + codigo(xc, 75, f"{n}A1", False, "start")
     b += marca(ponta, 125, f"{n}S1") + marca(ponta_av, 125, f"{n}S2")
-    L, T = xc + 10, 400
-    vg, v, B = valvula_52(L, T, 110, duplo=True)
+    L, T, s = xc + 20, 400, 100
+    vg, v, B = p.valvula_52(L, T, s, duplo=True, rot=(f"{n}Y1", f"{n}Y2"), cod=f"{n}V1")
     b += vg
-    b += codigo(L, T - 26, f"{n}V1", False, "end")
-    b += txt(L - 50, T + 62, f"{n}Y1", 17, "end", True)
-    b += txt(L + 220 + 50, T + 62, f"{n}Y2", 17, "start", True)
     yh = 345
     if regul:
         yr = 225
-        b += estrangulamento_retencao(pt, yr, codigo(pt - 30, yr + 52, f"{n}V2", False, "end", 17))
-        b += estrangulamento_retencao(pd, yr, codigo(pd + 64, yr + 52, f"{n}V3", False, "start", 17))
+        b += p.reguladora_fluxo(pt, yr, f"{n}V2", "e") + p.reguladora_fluxo(pd, yr, f"{n}V3", "d")
         b += ln(pt, yp, pt, yr) + ln(pd, yp, pd, yr)
         b += pl([(pt, yr + 90), (pt, yh), (v["4"], yh), (v["4"], T - 18)])
-        b += pl([(pd, yr + 90), (pd, yh), (v["2"], yh), (v["2"], T - 18)])
+        b += pl([(pd, yr + 90), (pd, yh + 15), (v["2"], yh + 15), (v["2"], T - 18)])
     else:
         b += pl([(pt, yp), (pt, yh), (v["4"], yh), (v["4"], T - 18)])
-        b += pl([(pd, yp), (pd, yh), (v["2"], yh), (v["2"], T - 18)])
+        b += pl([(pd, yp), (pd, yh + 15), (v["2"], yh + 15), (v["2"], T - 18)])
     b += escape(v["5"], B) + escape(v["3"], B)
     return b, v["1"], B
 
 
 def fig_dois_cilindros():
-    b1, xa, ya = bloco(150, 1, regul=True)
-    b2, xb, yb = bloco(700, 2)
+    p = _padrao()
+    b1, xa, ya = bloco(450, 1, regul=True)
+    b2, xb, yb = bloco(1000, 2)
     b = b1 + b2
-    yl = 600
+    yl = 590
     b += ln(xa, ya, xa, yl) + pl([(xb, yb), (xb, yl), (xa, yl)]) + dot(xa, yl)
-    b += ln(xa, yl, xa, yl + 30) + fonte(xa, yl + 50)
-    b += codigo(xa - 32, yl + 58, "0Z1", False, "end")
-    svg(b, 1180, 690, "fig6-dois-cilindros")
+    b += p.alimentacao(xa, yl, dy=150)
+    svg(f'<g transform="translate(-160,0)">{b}</g>', 1300, 850, "fig6-dois-cilindros")
 
 
 if __name__ == "__main__":

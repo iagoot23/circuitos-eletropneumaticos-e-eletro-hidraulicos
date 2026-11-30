@@ -152,6 +152,7 @@ const corpo = [
   item("O **segundo dígito** indica a função do contato: **1-2** para NF e **3-4** para NA."),
   item("O **primeiro dígito** indica a ordem do contato no componente: 13-14 é o primeiro contato (NA), 21-22 é o segundo (NF), 23-24 seria um segundo contato NA."),
   item("Em contatos comutadores, o terminal 1 é o comum, o 2 é o NF e o 4 é o NA: 11-12 e 11-14."),
+  item("No painel Festo do laboratório, cada relé tem quatro contatos comutadores: os NA são 11-14, 21-24, 31-34 e 41-44 e os NF são 11-12, 21-22, 31-32 e 41-42 (um par de terminais por função, por exemplo selo em 11-14 e saída em 21-24). Cada botão tem dois NA (13-14 e 23-24) e dois NF (11-12 e 21-22); a chave fim de curso é um microrruptor comutador (1 comum, 2 NF, 4 NA)."),
   item("Bobinas de relés e solenoides têm os terminais **A1** e **A2**."),
 
   h1("5. Ligação entre o diagrama fluídico e o elétrico"),
@@ -159,16 +160,17 @@ const corpo = [
   item("O código do solenoide fica escrito ao lado do solenoide, no símbolo da válvula (ISO 1219-2:2012, item 6.3)."),
   item("Cada sensor aparece no diagrama fluídico junto ao cilindro, no ponto em que é acionado, com traço de marcação e código (item 4.3.5)."),
   item("No diagrama elétrico, as linhas de corrente são numeradas da esquerda para a direita. Cada contato traz o código do componente e os números dos seus terminais."),
-  item("Embaixo de cada bobina de relé, uma referência cruzada indica em que linhas estão os contatos daquele relé (por exemplo, K1: 13-14 → linha 2)."),
+  item("Embaixo de cada bobina de relé, uma referência cruzada indica em que linhas estão os contatos daquele relé (por exemplo, K1: 11-14 → linha 2)."),
   item("Os contatos são desenhados na posição de repouso: sem energia e sem acionamento."),
 
   h1("6. Exemplo 1: retorno automático, com o código usado nesta unidade"),
-  p("**Funcionamento:** o botão S1 dá partida somente com o cilindro recuado (1S1 acionado). O relé K1 se mantém ligado pelo seu contato 13-14 (auto-retenção) e, pelo contato 23-24, energiza o solenoide 1Y1. A válvula 1V1 comuta e o cilindro 1A1 avança. Ao chegar ao fim do curso, o sensor 1S2 abre o seu contato NF, K1 desliga, 1Y1 é desenergizado, a mola devolve a válvula à posição de repouso e o cilindro recua sozinho."),
+  p("**Funcionamento:** o botão S1 dá partida somente com o cilindro recuado (1S1 acionado). O relé K1 se mantém ligado pelo seu contato 11-14 (auto-retenção) e, pelo contato 21-24, energiza o solenoide 1Y1. A válvula 1V1 comuta e o cilindro 1A1 avança. Ao chegar ao fim do curso, o sensor 1S2 abre o seu contato NF, K1 desliga, 1Y1 é desenergizado, a mola devolve a válvula à posição de repouso e o cilindro recua sozinho."),
   ...figura("fig2-pneumatico-letras.png", 440, "Figura 2: diagrama pneumático do exemplo 1 (código com letras)"),
   ...figura("fig3-eletrico-letras.png", 380, "Figura 3: diagrama elétrico do exemplo 1"),
   nota("Os contatos estão desenhados sem acionamento. Com o cilindro recuado, 1S1 está acionado e o seu contato NA está fechado; é essa condição que libera a partida."),
   tabela(["Código", "Componente", "Aparece em"], [
     ["0Z1", "Fonte de ar comprimido", "Pneumático"],
+    ["0Z2", "Unidade de conservação (filtro, regulador com manômetro e válvula de fechamento)", "Pneumático"],
     ["1A1", "Cilindro de dupla ação", "Pneumático"],
     ["1V1", "Válvula 5/2 de simples solenoide, retorno por mola", "Pneumático"],
     ["1Y1", "Solenoide de 1V1", "Pneumático e elétrico"],
@@ -183,6 +185,7 @@ const corpo = [
   ...figura("fig5-eletrico-atual.png", 380, "Figura 5: diagrama elétrico do exemplo 2 (IEC 81346-2)"),
   tabela(["Componente", "Exemplo 1 (unidade)", "Exemplo 2 (atual)"], [
     ["Fonte de ar comprimido", "0Z1", "0.1"],
+    ["Unidade de conservação", "0Z2", "0.2"],
     ["Cilindro de dupla ação", "1A1", "1.1"],
     ["Válvula 5/2 de simples solenoide", "1V1", "1.2"],
     ["Solenoide da válvula", "1Y1", "MB1"],
@@ -197,6 +200,7 @@ const corpo = [
   ...figura("fig6-dois-cilindros.png", 620, "Figura 6: dois cilindros com válvulas 5/2 de duplo solenoide (código com letras)"),
   tabela(["Componente", "Com letras", "ISO 1219-2:2012 + IEC 81346-2"], [
     ["Fonte de ar comprimido", "0Z1", "0.1"],
+    ["Unidade de conservação", "0Z2", "0.2"],
     ["Cilindro 1", "1A1", "1.1"],
     ["Válvula direcional do cilindro 1", "1V1", "1.2"],
     ["Reguladoras de fluxo do cilindro 1", "1V2, 1V3", "1.3, 1.4"],

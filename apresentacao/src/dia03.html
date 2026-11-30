@@ -122,13 +122,17 @@
       <div class="anim">
         <div class="card" style="margin-bottom:22px"><h3>Fonte 24 V cc</h3><p><b>Vermelho = +24 V</b> e <b>azul = 0 V</b>. Tensão baixa e segura para o comando, mas um curto-circuito ainda queima componentes.</p></div>
         <svg viewBox="0 0 760 240" role="img" aria-label="Símbolos de contato normalmente aberto e normalmente fechado">
-          <g font-family="Libre Baskerville, Georgia, serif" font-size="24" font-weight="700" fill="#1A2366" text-anchor="middle">
           <g stroke="#1A2366" stroke-width="5" fill="none">
-            <path d="M120 30 V90 M120 150 V210 M120 150 L90 88"/><path d="M70 119 H103" stroke-dasharray="8 6"/><path d="M60 104 V134 H70"/>
-            <path d="M480 30 V92 H500 M480 150 V210 M480 150 L510 84"/><path d="M420 117 H494" stroke-dasharray="8 6"/><path d="M410 102 V132 H420"/>
+            <path d="M200 30 V90 M200 150 V210 M200 150 L173 98"/><path d="M186 123 H154" stroke-dasharray="7 5" stroke-width="3"/><path d="M165 108 H154 V138 H165"/>
+            <path d="M540 30 V90 H567 M540 150 V210 M540 150 L575 82"/><path d="M558 120 H494" stroke-dasharray="7 5" stroke-width="3"/><path d="M505 105 H494 V135 H505"/>
           </g>
-          <text x="230" y="110">NA</text><text x="230" y="140" font-size="20" font-weight="400" fill="#525B70">13 – 14</text>
-          <text x="590" y="110">NF</text><text x="590" y="140" font-size="20" font-weight="400" fill="#525B70">11 – 12</text>
+          <g font-family="Libre Baskerville, Georgia, serif" fill="#1A2366">
+            <text x="140" y="132" font-size="26" font-weight="700" text-anchor="end">S1</text>
+            <text x="212" y="98" font-size="20" fill="#525B70">13</text><text x="212" y="158" font-size="20" fill="#525B70">14</text>
+            <text x="300" y="132" font-size="26" font-weight="700">NA</text>
+            <text x="480" y="132" font-size="26" font-weight="700" text-anchor="end">S0</text>
+            <text x="582" y="98" font-size="20" fill="#525B70">11</text><text x="582" y="158" font-size="20" fill="#525B70">12</text>
+            <text x="650" y="132" font-size="26" font-weight="700">NF</text>
           </g>
         </svg>
       </div>
@@ -231,7 +235,7 @@
 <script>QZ.d3b={qs:[
   {q:'O botão de emergência deve usar qual tipo de contato?',o:['NA','NF','Tanto faz','Nenhum'],a:1,e:' NF: se um fio romper, o circuito também desliga. É mais seguro.'},
   {q:'Qual a vantagem principal da válvula de duplo solenoide?',o:['É mais barata','Memoriza a posição com um pulso','Não precisa de ar','Funciona sem energia'],a:1,e:' Basta um pulso em 1Y1 ou 1Y2; sem sinal, ela mantém a posição.'},
-  {q:'Em um relé, o contato 13-14 é:',o:['NF','NA','A bobina','O comum'],a:1,e:' Final 3-4 indica contato NA; final 1-2 indica NF.'},
+  {q:'Em um relé do painel, o contato 11-14 é:',o:['NF','NA','A bobina','O comum'],a:1,e:' Os relés do painel têm contatos comutadores: 1 é o comum, 4 é o NA e 2 é o NF. Então 11-14 é NA e 11-12 é NF.'},
   {q:'O fio preto de um sensor de 3 fios é:',o:['+24 V','0 V','O sinal','O terra'],a:2,e:' Marrom +24 V, azul 0 V, preto sinal.'}
 ],opts:{end:'Próxima aula: montar circuitos eletropneumáticos completos.'}};</script>
 

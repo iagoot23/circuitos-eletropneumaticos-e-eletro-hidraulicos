@@ -140,6 +140,16 @@ input[type=number]{font-family:var(--serif);font-size:28px;width:150px;padding:6
 .ladsvg .coil text.in{font-size:22px;font-weight:700;text-anchor:middle;fill:var(--blue-d)}
 .ladsvg .coil.on text.in{fill:#fff}
 .ladsvg .rn{font-size:20px;fill:var(--gray-3);text-anchor:middle}
+/* diagrama vertical (relés), padrão da UC */
+.ladsvg .ct .act{stroke-width:3;stroke-dasharray:6 4}
+.ladsvg .ct circle{fill:#fff;stroke:#525B70;stroke-width:3}
+.ladsvg .ct.on circle{stroke:var(--orange)}
+.ladsvg .lblv{font-size:22px;font-weight:700;fill:var(--blue-d);text-anchor:end}
+.ladsvg .tn{font-size:15px;fill:#8A92A6;text-anchor:start}
+.ladsvg .rl{font-size:20px;font-weight:700;fill:var(--blue-d);text-anchor:end}
+.ladsvg .dot{fill:var(--blue-d)}
+.ladsvg .coil line{stroke:#525B70;stroke-width:4}
+.ladsvg .coil.on line{stroke:#fff}
 .ladsvg .tm{font-size:21px;fill:var(--orange-d);font-weight:700}
 
 /* trajeto-passo */

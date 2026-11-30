@@ -212,26 +212,41 @@ W.leak=el=>{
   reg(el,(t,T)=>{const n=[...jet.children],k=L[li][0];n.forEach((c,i)=>{const f=((T/600)+i/10)%1;c.setAttribute('cy',60-f*55);c.setAttribute('cx',300+(i%2?1:-1)*f*k*3);c.setAttribute('opacity',1-f);c.setAttribute('r',2+k*0.5*(1-f));});});
 };
 
-/* ----- símbolos de válvulas (ISO 1219) ----- */
+/* ----- símbolos de válvulas: padrão da UC (manual do painel Festo; 4/3 como no TP601 da Festo) ----- */
 const VT={
-  '32nf':{n:'3/2 vias NF (normal fechada)',bw:150,top:[['2',.5]],bot:[['1',.3],['3',.7]],box:[[['a','1','2'],['t','3']],[['a','2','3'],['t','1']]],rest:1,L:['botao'],R:['mola'],src:'1'},
-  '32na':{n:'3/2 vias NA (normal aberta)',bw:150,top:[['2',.5]],bot:[['1',.3],['3',.7]],box:[[['a','2','3'],['t','1']],[['a','1','2'],['t','3']]],rest:1,L:['botao'],R:['mola'],src:'1'},
-  '52':{n:'5/2 vias, simples solenoide, retorno por mola',bw:170,top:[['4',.3],['2',.7]],bot:[['5',.15],['1',.5],['3',.85]],box:[[['a','1','4'],['a','2','3'],['t','5']],[['a','1','2'],['a','4','5'],['t','3']]],rest:1,L:['sol'],R:['mola'],src:'1'},
-  '52d':{n:'5/2 vias, duplo solenoide (memória)',bw:170,top:[['4',.3],['2',.7]],bot:[['5',.15],['1',.5],['3',.85]],box:[[['a','1','4'],['a','2','3'],['t','5']],[['a','1','2'],['a','4','5'],['t','3']]],rest:1,L:['sol'],R:['sol'],mem:1,src:'1'},
-  '53cf':{n:'5/3 vias, centro fechado',bw:170,top:[['4',.3],['2',.7]],bot:[['5',.15],['1',.5],['3',.85]],box:[[['a','1','4'],['a','2','3'],['t','5']],[['t','1'],['t','2'],['t','3'],['t','4'],['t','5']],[['a','1','2'],['a','4','5'],['t','3']]],rest:1,L:['sol','mola'],R:['sol','mola'],src:'1'},
-  '43cf':{n:'4/3 vias, centro fechado',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['a','P','A'],['a','B','T']],[['t','P'],['t','T'],['t','A'],['t','B']],[['x','P','B'],['x','A','T']]],rest:1,L:['sol','mola'],R:['sol','mola'],src:'P',hyd:1},
-  '43ca':{n:'4/3 vias, centro aberto',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['a','P','A'],['a','B','T']],[['j','P','T','A','B']],[['x','P','B'],['x','A','T']]],rest:1,L:['sol','mola'],R:['sol','mola'],src:'P',hyd:1},
-  '43tan':{n:'4/3 vias, centro tandem (P→T)',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['a','P','A'],['a','B','T']],[['l','P','T'],['t','A'],['t','B']],[['x','P','B'],['x','A','T']]],rest:1,L:['sol','mola'],R:['sol','mola'],src:'P',hyd:1},
-  '43flu':{n:'4/3 vias, centro flutuante (A e B→T)',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['a','P','A'],['a','B','T']],[['j','A','B','T'],['t','P']],[['x','P','B'],['x','A','T']]],rest:1,L:['sol','mola'],R:['sol','mola'],src:'P',hyd:1},
+  '32nf':{n:'3/2 vias NF (normal fechada)',bw:150,top:[['2',.35]],bot:[['1',.35],['3',.75]],box:[[['a','1','2'],['t','3']],[['a','2','3'],['t','1']]],rest:1,L:['botao'],R:['mola'],src:'1'},
+  '32na':{n:'3/2 vias NA (normal aberta)',bw:150,top:[['2',.35]],bot:[['1',.35],['3',.75]],box:[[['a','2','3'],['t','1']],[['a','1','2'],['t','3']]],rest:1,L:['botao'],R:['mola'],src:'1'},
+  '52':{n:'5/2 vias, simples solenoide, retorno por mola',bw:170,top:[['4',.23],['2',.74]],bot:[['5',.23],['1',.46],['3',.74]],box:[[['a','1','4'],['a','2','3'],['t','5']],[['a','1','2'],['a','4','5'],['t','3']]],rest:1,L:['servo'],R:['mola'],src:'1'},
+  '52d':{n:'5/2 vias, duplo solenoide (memória)',bw:170,top:[['4',.23],['2',.74]],bot:[['5',.23],['1',.46],['3',.74]],box:[[['a','1','4'],['a','2','3'],['t','5']],[['a','1','2'],['a','4','5'],['t','3']]],rest:1,L:['servo'],R:['servo'],mem:1,src:'1'},
+  '53cf':{n:'5/3 vias, centro fechado',bw:150,top:[['4',.23],['2',.74]],bot:[['5',.23],['1',.46],['3',.74]],box:[[['a','1','4'],['a','2','3'],['t','5']],[['t','1'],['t','2'],['t','3'],['t','4'],['t','5']],[['a','1','2'],['a','4','5'],['t','3']]],rest:1,L:['servo','mola'],R:['servo','mola'],src:'1'},
+  '43cf':{n:'4/3 vias, centro fechado',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['x','P','B'],['x','A','T']],[['t','P'],['t','T'],['t','A'],['t','B']],[['a','A','P'],['a','T','B']]],rest:1,L:['h43'],R:['h43'],src:'P',hyd:1},
+  '43ca':{n:'4/3 vias, centro aberto',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['x','P','B'],['x','A','T']],[['j','P','T','A','B']],[['a','A','P'],['a','T','B']]],rest:1,L:['h43'],R:['h43'],src:'P',hyd:1},
+  '43tan':{n:'4/3 vias, centro tandem (P→T)',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['x','P','B'],['x','A','T']],[['l','P','T'],['t','A'],['t','B']],[['a','A','P'],['a','T','B']]],rest:1,L:['h43'],R:['h43'],src:'P',hyd:1},
+  '43flu':{n:'4/3 vias, centro flutuante (A e B→T)',bw:150,top:[['A',.3],['B',.7]],bot:[['P',.3],['T',.7]],box:[[['x','P','B'],['x','A','T']],[['j','A','B','T'],['t','P']],[['a','A','P'],['a','T','B']]],rest:1,L:['h43'],R:['h43'],src:'P',hyd:1},
 };
-function drawActuator(g,kind,x,y,dir,on){ // dir: -1 = lado esquerdo, +1 = direito
-  const c='#1A2366',w=4;const X=v=>x+dir*v;
-  if(kind==='mola'){let d=`M${X(0)} ${y}`;for(let i=0;i<6;i++)d+=` L${X(6+i*7)} ${y+(i%2?14:-14)}`;d+=` L${X(48)} ${y}`;svgEl('path',{d,fill:'none',stroke:c,'stroke-width':w},g);return 50;}
-  if(kind==='sol'){svgEl('rect',{x:Math.min(X(0),X(26)),y:y-22,width:26,height:44,fill:on?'#E8490F':'#fff',stroke:c,'stroke-width':w},g);svgEl('line',{x1:X(0),y1:y+22,x2:X(26),y2:y-22,stroke:c,'stroke-width':w},g);return 28;}
-  if(kind==='botao'){svgEl('line',{x1:X(0),y1:y,x2:X(22),y2:y,stroke:c,'stroke-width':w},g);svgEl('path',{d:`M${X(22)} ${y-18} A18 18 0 0 ${dir<0?0:1} ${X(22)} ${y+18} Z`,fill:'#fff',stroke:c,'stroke-width':w},g);return 44;}
-  if(kind==='piloto'){svgEl('line',{x1:X(0),y1:y,x2:X(40),y2:y,stroke:c,'stroke-width':w,'stroke-dasharray':'8 6'},g);svgEl('path',{d:`M${X(0)} ${y} L${X(16)} ${y-10} L${X(16)} ${y+10}Z`,fill:c},g);return 42;}
-  if(kind==='alavanca'){svgEl('line',{x1:X(0),y1:y,x2:X(30),y2:y-26,stroke:c,'stroke-width':w},g);svgEl('circle',{cx:X(32),cy:y-28,r:6,fill:c},g);return 36;}
-  if(kind==='rolete'){svgEl('line',{x1:X(0),y1:y,x2:X(22),y2:y,stroke:c,'stroke-width':w},g);svgEl('circle',{cx:X(34),cy:y,r:12,fill:'#fff',stroke:c,'stroke-width':w},g);return 48;}
+function drawActuator(g,kind,x,bh,dir,on){ // x = face da válvula (ou fim do acionamento anterior); dir: -1 = lado esquerdo, +1 = direito
+  const c='#1A2366',w=4,X=v=>x+dir*v,yc=bh/2;
+  const L=(x1,y1,x2,y2,a={})=>svgEl('line',Object.assign({x1,y1,x2,y2,stroke:c,'stroke-width':w},a),g);
+  if(kind==='mola'){const y=bh*0.62;let d=`M${X(0)} ${y}`;for(let i=0;i<6;i++)d+=` L${X(6+i*7)} ${y+(i%2?14:-14)}`;d+=` L${X(48)} ${y}`;svgEl('path',{d,fill:'none',stroke:c,'stroke-width':w},g);return 50;}
+  if(kind==='servo'){ // eletroválvula do painel: caixa do piloto com chevron, solenoide por fora (metade de baixo), acionamento manual acima
+    const wp=0.37*bh,ws=0.5*bh,yt=0.19*bh,yb=0.81*bh,ym=0.5*bh,xp=X(wp),xs=xp+dir*ws,xo=xp+dir*0.27*bh;
+    svgEl('rect',{x:Math.min(x,xp),y:yt,width:wp,height:yb-yt,fill:'#fff',stroke:c,'stroke-width':w},g);
+    svgEl('path',{d:`M${xp} ${yt} L${xp-dir*0.18*bh} ${ym} L${xp} ${yb}`,fill:'none',stroke:c,'stroke-width':w},g);
+    svgEl('rect',{x:Math.min(xp,xs),y:ym,width:ws,height:yb-ym,fill:on?'#E8490F':'#fff',stroke:c,'stroke-width':w},g);
+    L(xs-dir*0.07*bh,yb,xp+dir*0.07*bh,ym);
+    L(xp,0.23*bh,xo,0.23*bh);L(xp,0.38*bh,xo,0.38*bh);L(xo,0.19*bh,xo,0.43*bh);
+    return wp+ws+4;}
+  if(kind==='h43'){ // 4/3 do TP601: mola horizontal no alto, acionamento manual no meio, solenoide embaixo
+    const ww=0.36*bh,x0=dir<0?x-ww:x;
+    svgEl('rect',{x:x0,y:0.71*bh,width:ww,height:0.27*bh,fill:on?'#E8490F':'#fff',stroke:c,'stroke-width':w},g);
+    L(x0+0.05*bh,0.98*bh,x0+ww-0.05*bh,0.73*bh);
+    const xe=X(0.24*bh);L(x,0.42*bh,xe,0.42*bh);L(x,0.57*bh,xe,0.57*bh);L(xe,0.37*bh,xe,0.62*bh);
+    let d=`M${x} ${0.05*bh}`;for(let i=0;i<6;i++)d+=` L${X(5+i*7)} ${i%2?0.31*bh:0.04*bh}`;d+=` L${X(46)} ${0.31*bh}`;
+    svgEl('path',{d,fill:'none',stroke:c,'stroke-width':w},g);return 50;}
+  if(kind==='botao'){L(X(0),yc-12,X(30),yc-12);L(X(0),yc+12,X(30),yc+12);L(X(30),yc-24,X(30),yc+24,{'stroke-width':5});return 34;}
+  if(kind==='rolete'){L(X(0),yc,X(22),yc);svgEl('circle',{cx:X(36),cy:yc,r:14,fill:'#fff',stroke:c,'stroke-width':w},g);svgEl('circle',{cx:X(36),cy:yc,r:3,fill:c},g);return 52;}
+  if(kind==='piloto'){svgEl('line',{x1:X(0),y1:yc,x2:X(40),y2:yc,stroke:c,'stroke-width':w,'stroke-dasharray':'8 6'},g);svgEl('path',{d:`M${X(0)} ${yc} L${X(16)} ${yc-10} L${X(16)} ${yc+10}Z`,fill:c},g);return 42;}
+  if(kind==='alavanca'){L(X(0),yc,X(30),yc-26);svgEl('circle',{cx:X(32),cy:yc-28,r:6,fill:c},g);return 36;}
   return 0;
 }
 function drawValve(svg,key,pos,opts={}){
@@ -241,16 +256,18 @@ function drawValve(svg,key,pos,opts={}){
   const gx=alignX-pos*bw;
   const portX=(p)=>{const t=v.top.find(q=>q[0]===p),b=v.bot.find(q=>q[0]===p);return t?{x:t[1]*bw,y:0,top:1}:{x:b[1]*bw,y:bh,top:0};};
   const act=v.box[pos];
+  const esc=p=>p==='T'||p==='3'||p==='5';
   // caminhos ativos (pressão / retorno)
   const hot=new Set(),ret=new Set();
-  act.forEach(it=>{if(it[0]==='a'||it[0]==='x'||it[0]==='l'){if(it[1]===v.src)hot.add(it[2]);else if(it[2]===v.src)hot.add(it[1]);else ret.add(it[1]),ret.add(it[2]);}
+  act.forEach(it=>{if(it[0]==='a'||it[0]==='x'||it[0]==='l'){if(it[1]===v.src)hot.add(it[2]);else if(it[2]===v.src)hot.add(it[1]);
+      else{const [p1,p2]=esc(it[1])?[it[2],it[1]]:[it[1],it[2]];ret.add(p1);ret.add(p2);}}
     if(it[0]==='j'&&it.includes(v.src))it.slice(1).forEach(p=>p!==v.src&&hot.add(p));});
   // linhas externas (portas)
   const ext=svgEl('g',{},svg);
   [...v.top,...v.bot].forEach(([p,f])=>{const isTop=v.top.some(q=>q[0]===p);const x=alignX+f*bw;const y1=isTop?top:top+bh,y2=isTop?top-40:top+bh+40;
     const col=(p===v.src||hot.has(p))?'#E8490F':'#8A92A6';
     svgEl('line',{x1:x,y1,x2:x,y2,stroke:col,'stroke-width':p===v.src||hot.has(p)?8:5},ext);
-    svgEl('text',{x:x+(isTop?0:0),y:isTop?y2-10:y2+30,'text-anchor':'middle','font-size':26,'font-weight':700,fill:'#1A2366'},ext).textContent=p;
+    svgEl('text',{x:x+16,y:isTop?y2+22:y2-4,'text-anchor':'start','font-size':24,'font-weight':700,fill:'#1A2366'},ext).textContent=p;
     if(!isTop&&(p==='3'||p==='5')&&!v.hyd){svgEl('path',{d:`M${x-12} ${y2} L${x+12} ${y2} L${x} ${y2+14}Z`,fill:'none',stroke:'#8A92A6','stroke-width':3},ext);}
   });
   const g=svgEl('g',{transform:`translate(${gx} ${top})`,class:'vbody'},svg);
@@ -259,22 +276,23 @@ function drawValve(svg,key,pos,opts={}){
     items.forEach(it=>{const col=isA?(it.slice(1).includes(v.src)?'#E8490F':'#27348B'):'#525B70';
       if(it[0]==='t'){const p=portX(it[1]);const y=p.top?18:bh-18,x=ox+p.x;svgEl('line',{x1:x,y1:p.top?0:bh,x2:x,y2:y,stroke:col,'stroke-width':4},g);svgEl('line',{x1:x-14,y1:y,x2:x+14,y2:y,stroke:col,'stroke-width':4},g);}
       else if(it[0]==='j'){const cxp=ox+bw/2,cyp=bh/2;it.slice(1).forEach(q=>{const p=portX(q);svgEl('line',{x1:ox+p.x,y1:p.y,x2:cxp,y2:cyp,stroke:col,'stroke-width':4},g);});svgEl('circle',{cx:cxp,cy:cyp,r:7,fill:col},g);}
+      else if(it[0]==='l'){const a=portX(it[1]),b=portX(it[2]);const yl=bh*0.55;svgEl('path',{d:`M${ox+a.x} ${bh} V${yl} H${ox+b.x} V${bh}`,fill:'none',stroke:col,'stroke-width':4},g);}
       else{const a=portX(it[1]),b=portX(it[2]);const x1=ox+a.x,y1=a.top?8:bh-8,x2=ox+b.x,y2=b.top?8:bh-8;
         svgEl('line',{x1,y1,x2,y2,stroke:col,'stroke-width':4},g);
-        if(it[0]!=='l'){const ang=Math.atan2(y2-y1,x2-x1),L=18;svgEl('path',{d:`M${x2} ${y2} L${x2-L*Math.cos(ang-0.4)} ${y2-L*Math.sin(ang-0.4)} L${x2-L*Math.cos(ang+0.4)} ${y2-L*Math.sin(ang+0.4)}Z`,fill:col},g);}}
+        const ang=Math.atan2(y2-y1,x2-x1),L=18;svgEl('path',{d:`M${x2} ${y2} L${x2-L*Math.cos(ang-0.4)} ${y2-L*Math.sin(ang-0.4)} L${x2-L*Math.cos(ang+0.4)} ${y2-L*Math.sin(ang+0.4)}Z`,fill:col},g);}
     });
   });
   const on=opts.solOn||[],lb=opts.solLbl||[];
-  let lx=0;v.L.forEach((k,i)=>{lx+=drawActuator(g,k,-lx,bh/2,-1,!i&&on[0])+2;});
-  let rx=totalW;v.R.forEach((k,i)=>{rx+=drawActuator(g,k,rx,bh/2,1,!i&&on[1])+2;});
-  if(lb[0])svgEl('text',{x:-13,y:-14,'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#1A2366'},g).textContent=lb[0];
-  if(lb[1])svgEl('text',{x:totalW+13,y:-14,'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#1A2366'},g).textContent=lb[1];
+  let lx=0;const lw=[];v.L.forEach((k,i)=>{const w=drawActuator(g,k,-lx,bh,-1,!i&&on[0]);lw.push(w);lx+=w+2;});
+  let rx=totalW;const rw=[];v.R.forEach((k,i)=>{const w=drawActuator(g,k,rx,bh,1,!i&&on[1]);rw.push(w);rx+=w+2;});
+  if(lb[0])svgEl('text',{x:-(lw[0]||30)+10,y:-12,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#1A2366'},g).textContent=lb[0];
+  if(lb[1])svgEl('text',{x:totalW+(rw[0]||30)-10,y:-12,'text-anchor':'middle','font-size':30,'font-weight':700,fill:'#1A2366'},g).textContent=lb[1];
   return {hot:[...hot],ret:[...ret]};
 }
 W.valve=el=>{
   const keys=(el.dataset.types||'32nf,52').split(',');
   el.innerHTML=`<div class="seg">${keys.map(k=>`<button data-k="${k}">${VT[k].n}</button>`).join('')}</div>
-    <svg class="vsv" viewBox="0 0 900 290"></svg><div class="wrow vb"></div><p class="wtext"></p>`;
+    <svg class="vsv" viewBox="-120 0 1140 290"></svg><div class="wrow vb"></div><p class="wtext"></p>`;
   let key=keys[0],pos=VT[key].rest;const svg=$(el,'.vsv'),vb=$(el,'.vb'),tx=$(el,'.wtext');
   const draw=()=>{const v=VT[key];const r=drawValve(svg,key,pos,{cx:450,top:70});
     const nm=v.box.length===3?['esquerda (1Y1)','central (repouso)','direita (1Y2)'][pos]:(pos===v.rest?'repouso':'acionada');
@@ -287,7 +305,7 @@ W.valve=el=>{
     $$(el,'.seg button').forEach(b=>b.classList.toggle('on',b.dataset.k===key));draw();};
   $$(el,'.seg button').forEach(b=>b.onclick=()=>{key=b.dataset.k;build();});build();
 };
-window.VALVE_SVG=(key,pos)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 900 290');drawValve(s,key,pos??VT[key].rest,{cx:450,top:70});return s.outerHTML;};
+window.VALVE_SVG=(key,pos)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','-120 0 1140 290');drawValve(s,key,pos??VT[key].rest,{cx:450,top:70});return s.outerHTML;};
 function vsym(e){const [k,p]=e.dataset.vsym.split(':');e.innerHTML=window.VALVE_SVG(k,p!==undefined?+p:undefined);}
 $$(document,'[data-vsym]').forEach(vsym);
 
@@ -305,14 +323,78 @@ W.ladder=el=>{
     <g class="pis"><rect x="0" y="74" width="22" height="72" fill="#27348B"/><rect x="22" y="102" width="290" height="16" fill="#8A92A6"/><rect x="306" y="94" width="18" height="32" rx="4" fill="#525B70"/></g>
     <g class="s1g"><rect x="44" y="40" width="44" height="22" rx="4" fill="#fff" stroke="#525B70" stroke-width="3"/><text x="66" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1A2366">${M.sl?M.sl[0]:''}</text></g>
     <g class="s2g"><rect x="292" y="40" width="44" height="22" rx="4" fill="#fff" stroke="#525B70" stroke-width="3"/><text x="314" y="30" text-anchor="middle" font-size="20" font-weight="700" fill="#1A2366">${M.sl?M.sl[1]:''}</text></g>
-    <svg class="vlv" x="30" y="158" width="430" height="182" viewBox="120 0 680 290"></svg>
+    <svg class="vlv" x="20" y="158" width="460" height="182" viewBox="40 0 800 290"></svg>
     <text x="190" y="52" text-anchor="middle" font-size="22" fill="#525B70" class="posx"></text>
     <text x="500" y="250" text-anchor="middle" font-size="18" fill="#525B70">válvula 5/2</text>${M.ret?'<text x="500" y="272" text-anchor="middle" font-size="18" fill="#525B70">duplo</text><text x="500" y="294" text-anchor="middle" font-size="18" fill="#525B70">solenoide</text>':''}`;
+  }
+  /* comando por relés: diagrama elétrico em linhas verticais (padrão da UC, como nas avaliações e no painel Festo);
+     o CLP (modos clic) continua em ladder, que é a linguagem de programação dele */
+  function buildV(){
+    ls.innerHTML='';parts=[];
+    const TOP=60,CW=150,X0=170,STEP=74,BR=26;
+    const cnt={};
+    const term=(nm,nc)=>{ // números de borne como no painel Festo
+      cnt[nm]=cnt[nm]||{na:0,nf:0,k:0};const c=cnt[nm];
+      if(/^K/.test(nm)){c.k++;return nc?[c.k+'1',c.k+'2']:[c.k+'1',c.k+'4'];}
+      if(/^\dS\d/.test(nm))return nc?['1','2']:['1','4'];
+      if(nc){c.nf++;return [c.nf+'1',c.nf+'2'];}c.na++;return [c.na+'3',c.na+'4'];};
+    const ct=(e,x,ya,list)=>{const nc=e[0]==='!',nm=nc?e.slice(1):e;const g=svgEl('g',{class:'ct'},ls);const yb=ya+44;
+      let xa,ym;
+      if(nc){svgEl('line',{x1:x,y1:ya,x2:x+20,y2:ya},g);svgEl('line',{x1:x,y1:yb,x2:x+26,y2:ya-6},g);xa=x+13;ym=ya+22;}
+      else{svgEl('line',{x1:x,y1:yb,x2:x-20,y2:ya+6},g);xa=x-10;ym=ya+24;}
+      const act=/^\dS\d/.test(nm)?'rolete':/^S\d/.test(nm)?'botao':'';
+      if(act){svgEl('line',{x1:xa,y1:ym,x2:x-34,y2:ym,class:'act'},g);
+        if(act==='botao')svgEl('path',{d:`M${x-26} ${ym-11} H${x-34} V${ym+11} H${x-26}`},g);
+        else svgEl('circle',{cx:x-42,cy:ym,r:8},g);}
+      svgEl('text',{x:act==='rolete'?x-58:act?x-44:x-30,y:ya+30,class:'lblv'},g).textContent=nm;
+      const [t1,t2]=term(nm,nc),xn=nc?x+32:x+8;
+      svgEl('text',{x:xn,y:ya+4,class:'tn'},g).textContent=t1;svgEl('text',{x:xn,y:yb+4,class:'tn'},g).textContent=t2;
+      list.push({g,e});};
+    const W=(x1,y1,x2,y2)=>svgEl('line',{x1,y1,x2,y2,class:'wire'},ls);
+    // altura de cada linha de corrente para alinhar as bobinas
+    const need=r=>{const b=r.b||[[]];return (r.pre||[]).length*STEP+(b.length>1?2*BR:0)+Math.max(...b.map(q=>q.length),0)*STEP+(r.s||[]).length*STEP;};
+    const yc=TOP+Math.max(...M.r.map(need))+50,yB=yc+90;
+    let X=X0;
+    M.r.forEach((r,ri)=>{
+      const pre=r.pre||[],br=r.b||[[]],post=r.s||[];const nb=br.length;const rung={r,cts:[],seg:[]};
+      svgEl('text',{x:X,y:TOP-22,class:'rn'},ls).textContent=ri+1;
+      svgEl('circle',{cx:X,cy:TOP,r:6,class:'dot'},ls);svgEl('circle',{cx:X,cy:yB,r:6,class:'dot'},ls);
+      let y=TOP;const preC=[];
+      pre.forEach((e,i)=>{rung.seg.push({w:W(X,y,X,y+30),f:v=>pre.slice(0,i).every(v)});ct(e,X,y+30,preC);y+=STEP;});
+      rung.cts.push(...preC);
+      const yT=y+(nb>1?BR:0);if(nb>1)rung.seg.push({w:W(X,y,X,yT),f:v=>pre.every(v)});
+      let yE=yT;const ends=[];
+      br.forEach((b,bi)=>{const xb=X+bi*CW;let yy=yT;
+        if(bi)rung.seg.push({w:W(X,yT,xb,yT),f:v=>pre.every(v)});
+        const bc=[];b.forEach((e,i)=>{rung.seg.push({w:W(xb,yy,xb,yy+30),f:v=>pre.every(v)&&b.slice(0,i).every(v)});ct(e,xb,yy+30,bc);yy+=STEP;});
+        rung.cts.push(...bc);ends.push([xb,yy,b]);yE=Math.max(yE,yy);});
+      const yM=yE+(nb>1?BR:0);
+      ends.forEach(([xb,yy,b],bi)=>{rung.seg.push({w:W(xb,yy,xb,yM),f:v=>pre.every(v)&&b.every(v)});
+        if(bi)rung.seg.push({w:W(xb,yM,X,yM),f:v=>pre.every(v)&&b.every(v)});});
+      y=yM;const okB=v=>pre.every(v)&&br.some(b=>b.every(v));
+      post.forEach((e,i)=>{rung.seg.push({w:W(X,y,X,y+30),f:v=>okB(v)&&post.slice(0,i).every(v)});ct(e,X,y+30,rung.cts);y+=STEP;});
+      rung.seg.push({w:W(X,y,X,yc),f:v=>okB(v)&&post.every(v)});
+      const cg=svgEl('g',{class:'coil'},ls);svgEl('rect',{x:X-30,y:yc,width:60,height:40},cg);
+      if(/Y\d/.test(r.c))svgEl('line',{x1:X-30,y1:yc+40,x2:X+30,y2:yc},cg);
+      svgEl('text',{x:X-40,y:yc+28,class:'lblv'},cg).textContent=r.c;
+      svgEl('text',{x:X+36,y:yc-2,class:'tn'},ls).textContent='A1';svgEl('text',{x:X+36,y:yc+56,class:'tn'},ls).textContent='A2';
+      if(r.t==='ton')rung.tm=svgEl('text',{x:X+40,y:yc+24,class:'tm','text-anchor':'start'},ls);
+      rung.seg.push({w:W(X,yc+40,X,yB),f:v=>okB(v)&&post.every(v)});
+      rung.cg=cg;
+      rung.paint=(v)=>{rung.cts.forEach(c=>c.g.classList.toggle('on',v(c.e)));rung.seg.forEach(s=>s.w.classList.toggle('on',!!s.f(v)));};
+      parts.push(rung);
+      X+=Math.max(nb,1)*CW+(nb>1?20:40);
+    });
+    const XR=Math.max(X-40,520);
+    svgEl('line',{x1:90,y1:TOP,x2:XR,y2:TOP,class:'rail'},ls);svgEl('line',{x1:90,y1:yB,x2:XR,y2:yB,class:'rail'},ls);
+    svgEl('text',{x:80,y:TOP+7,class:'rl'},ls).textContent='+24 V';svgEl('text',{x:80,y:yB+7,class:'rl'},ls).textContent='0 V';
+    ls.setAttribute('viewBox',`0 0 ${Math.max(XR+20,930)} ${yB+30}`);
   }
   function build(k){
     M=LAD[k];st={pos:0,valve:0,acc:{},v:{}};
     $$(el,'.seg button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
-    // ladder
+    // relés: diagrama vertical; CLP: ladder
+    if(!M.clic){buildV();}else{
     ls.innerHTML='';parts=[];let y=60;const RX=880,LX=50,step=128;
     const rails=svgEl('g',{},ls);
     M.r.forEach((r,ri)=>{
@@ -345,6 +427,7 @@ W.ladder=el=>{
     svgEl('line',{x1:LX,y1:20,x2:LX,y2:H-20,class:'rail'},rails);svgEl('line',{x1:RX,y1:20,x2:RX,y2:H-20,class:'rail'},rails);
     svgEl('text',{x:LX,y:16,'text-anchor':'middle','font-size':18,fill:'#525B70'},rails).textContent=M.clic?'':'+24 V';
     svgEl('text',{x:RX,y:16,'text-anchor':'middle','font-size':18,fill:'#525B70'},rails).textContent=M.clic?'':'0 V';
+    }
     // entradas
     inp.innerHTML='';M.in.forEach(([v,kind,label])=>{const b=document.createElement('button');b.className='btn sm '+(kind==='sw'?'ghost':'push');b.textContent=label;
       if(kind==='sw'){b.onclick=()=>{st.v[v]=!st.v[v];b.classList.toggle('on',st.v[v]);};}else holdBtn(b,on=>{st.v[v]=on;});inp.appendChild(b);});
@@ -359,9 +442,10 @@ W.ladder=el=>{
       const pre=(r.pre||[]).every(val),bo=(r.b||[[]]).map(b=>b.every(val)),any=bo.some(x=>x),post=(r.s||[]).every(val);
       const p=pre&&any&&post;const part=parts[ri];
       // pintura
+      if(part.paint)part.paint(val);else{
       part.cts.forEach(c=>c.g.classList.toggle('on',val(c.e)));
       part.brw.forEach((b,bi)=>{const on=pre&&bo[bi];b.wl.classList.toggle('on',on&&post);if(b.v)b.v.classList.toggle('on',on&&post);});
-      part.w.classList.toggle('on',p);
+      part.w.classList.toggle('on',p);}
       if(r.t==='set'){if(p)st.v[r.c]=true;}
       else if(r.t==='reset'){if(p)st.v[r.c]=false;}
       else if(r.t==='ton'){st.acc[r.c]=p?(st.acc[r.c]||0)+dt:0;st.v[r.c]=st.acc[r.c]>=r.p;
